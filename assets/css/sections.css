@@ -516,3 +516,16 @@ RESPONSIVE
     align-items:center;
     margin-top:24px;
 }
+
+#info .info-card h3 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    text-align: center;
+}
+
+#info .info-icon {
+    flex-shrink: 0;
+    line-height: 1;
+}
