@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", () => {
 
     /* =========================
@@ -15,8 +16,34 @@ document.addEventListener("DOMContentLoaded", () => {
        CONFIGURACIÓN
     ========================= */
 
+    const URL_APPS_SCRIPT =
+        "https://script.google.com/macros/s/AKfycby8LgNfYs1Dubd3SY3plDsiyWHoesxHtukmh2UoUz-Xw2p67KnSH3xESKzS7nQGbBZTFA/exec";
+
     const URL_MESA_REGALOS =
         "https://www.amazon.com.mx/wedding/guest-view/3H4P01EBMVYRY";
+
+    const FAMILIAS_BLOQUEADAS = [
+        "Martínez Rodríguez",
+        "Bassocoh Rodríguez",
+        "Rodríguez Torres",
+        "Rodríguez Rocha",
+        "Raquel Rodríguez Reyes",
+        "Virginia Rodríguez Reyes",
+        "Quevedo López"
+    ];
+
+    /* =========================
+       NORMALIZAR TEXTO
+    ========================= */
+
+    function normalizarTexto(texto) {
+        return String(texto || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .trim()
+            .toLowerCase()
+            .replace(/\s+/g, " ");
+    }
 
     /* =========================
        CREAR MODAL
@@ -27,237 +54,65 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.id = "regalosModal";
     modal.className = "regalos-modal";
 
-    modal.innerHTML = `
-        <div class="regalos-overlay"></div>
-
-        <div class="regalos-box">
-
-            <div class="regalos-icon">
-                🤍
-            </div>
-
-            <h3 id="regalosTitulo">
-                Con mucho cariño, gracias por estar con nosotros.
-            </h3>
-
-            <div class="regalos-divider"></div>
-
-            <p>
-                Su apoyo y cariño ya forman parte de este día
-                tan especial para nosotros.
-            </p>
-
-            <p>
-                <strong>No es necesario que nos obsequien nada.</strong>
-            </p>
-
-            <p>
-                Lo que han hecho por nosotros lo recibimos
-                con muchísimo agradecimiento.
-            </p>
-
-            <p>
-                Gracias por ser parte de nuestra historia. 💙
-            </p>
-
-            <p class="regalos-firma">
-                Con cariño,<br>
-                <strong>Lore & Jehú</strong>
-            </p>
-
-            <button
-                type="button"
-                id="cerrarRegalos"
-                class="btn btn-primary">
-                CONTINUAR CON LA INVITACIÓN
-            </button>
-
-        </div>
-    `;
-
     document.body.appendChild(modal);
 
-    const cerrarRegalos =
-        document.getElementById("cerrarRegalos");
-
     /* =========================
-       ABRIR MODAL
+       ABRIR Y CERRAR
     ========================= */
 
-    function mostrarModalRegalos() {
+    function abrirModal() {
         modal.classList.add("active");
     }
 
-    /* =========================
-       CERRAR MODAL
-    ========================= */
-
-    function cerrarModalRegalos() {
+    function cerrarModal() {
         modal.classList.remove("active");
     }
 
-    cerrarRegalos.addEventListener(
-        "click",
-        cerrarModalRegalos
-    );
-
-    modal
-        .querySelector(".regalos-overlay")
-        .addEventListener(
-            "click",
-            cerrarModalRegalos
-        );
-
     /* =========================
-       CARGAR INVITADOS
+       CONSULTAR APPS SCRIPT
+       JSONP PARA VALIDAR INVITADO
     ========================= */
 
-    let invitados = [];
+    function consultarServidor(params) {
+        return new Promise((resolve, reject) => {
 
-    fetch("assets/data/invitados.json")
-        .then(respuesta => {
+            const callback = "respuestaMesaRegalos";
+            const script = document.createElement("script");
 
-            if (!respuesta.ok) {
-                throw new Error(
-                    "No se pudo cargar invitados.json"
-                );
-            }
+            const timeout = setTimeout(() => {
+                delete window[callback];
+                script.remove();
 
-            return respuesta.json();
-        })
-        .then(data => {
+                reject(new Error("Tiempo de espera agotado"));
+            }, 15000);
 
-            invitados = data;
+            window[callback] = respuesta => {
+                clearTimeout(timeout);
+                delete window[callback];
+                script.remove();
 
-            console.log(
-                "Mesa de Regalos: invitados cargados."
-            );
+                resolve(respuesta);
+            };
 
-        })
-        .catch(error => {
+            script.onerror = () => {
+                clearTimeout(timeout);
+                delete window[callback];
+                script.remove();
 
-            console.error(
-                "Mesa de Regalos:",
-                error
-            );
+                reject(new Error("No se pudo conectar con Apps Script"));
+            };
 
+            params.callback = callback;
+
+            script.src = URL_APPS_SCRIPT + "?" +
+                new URLSearchParams(params).toString();
+
+            document.body.appendChild(script);
         });
+    }
 
     /* =========================
-       CLICK EN MESA DE REGALOS
-    ========================= */
-
-    btnMesa.addEventListener("click", async (e) => {
-
-        e.preventDefault();
-
-        /* =========================
-           COMPROBAR RSVP
-        ========================= */
-
-        const rsvpConfirmado =
-            localStorage.getItem("rsvpConfirmado");
-
-        const invitadoId =
-            localStorage.getItem("invitadoId");
-
-        /* Si todavía no confirmó */
-
-        if (
-            rsvpConfirmado !== "true" ||
-            !invitadoId
-        ) {
-
-            mostrarModalRSVPPendiente();
-
-            return;
-        }
-
-        /* =========================
-           ESPERAR A QUE CARGUE JSON
-        ========================= */
-
-        if (invitados.length === 0) {
-
-            try {
-
-                const respuesta =
-                    await fetch(
-                        "assets/data/invitados.json"
-                    );
-
-                if (!respuesta.ok) {
-                    throw new Error(
-                        "No se pudo cargar invitados.json"
-                    );
-                }
-
-                invitados =
-                    await respuesta.json();
-
-            } catch (error) {
-
-                console.error(
-                    "Mesa de Regalos:",
-                    error
-                );
-
-                /* Si no podemos comprobar,
-                   no dejamos pasar automáticamente */
-
-                mostrarModalError();
-
-                return;
-            }
-        }
-
-        /* =========================
-           BUSCAR INVITADO
-        ========================= */
-
-        const invitado =
-            invitados.find(item =>
-                String(item.id).trim().toLowerCase()
-                ===
-                String(invitadoId).trim().toLowerCase()
-            );
-
-        if (!invitado) {
-
-            console.error(
-                "No se encontró el invitado:",
-                invitadoId
-            );
-
-            mostrarModalError();
-
-            return;
-        }
-
-        /* =========================
-           FAMILIA BLOQUEADA
-        ========================= */
-
-        if (invitado.mesaRegalosBloqueada === true) {
-
-            mostrarModalRegalos();
-
-            return;
-        }
-
-        /* =========================
-           FAMILIA NO BLOQUEADA
-        ========================= */
-
-        window.open(
-            URL_MESA_REGALOS,
-            "_blank",
-            "noopener"
-        );
-    });
-
-    /* =========================
-       MODAL RSVP PENDIENTE
+       MENSAJE RSVP PENDIENTE
     ========================= */
 
     function mostrarModalRSVPPendiente() {
@@ -267,13 +122,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="regalos-box">
 
-                <div class="regalos-icon">
-                    💌
-                </div>
+                <div class="regalos-icon">💌</div>
 
-                <h3>
-                    Antes de continuar...
-                </h3>
+                <h3>Antes de continuar...</h3>
 
                 <div class="regalos-divider"></div>
 
@@ -306,51 +157,97 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        modal.classList.add("active");
+        abrirModal();
 
-        document
-            .getElementById("cerrarPendiente")
-            .addEventListener(
-                "click",
-                cerrarModalRegalos
-            );
+        document.getElementById("cerrarPendiente")
+            .addEventListener("click", cerrarModal);
 
-        document
-            .querySelector("#regalosModal .regalos-overlay")
-            .addEventListener(
-                "click",
-                cerrarModalRegalos
-            );
+        modal.querySelector(".regalos-overlay")
+            .addEventListener("click", cerrarModal);
 
-        document
-            .getElementById("irRSVP")
-            .addEventListener(
-                "click",
-                () => {
+        document.getElementById("irRSVP")
+            .addEventListener("click", () => {
 
-                    cerrarModalRegalos();
+                cerrarModal();
 
-                    const btnRSVP =
-                        document.getElementById(
-                            "btnRSVP"
-                        );
+                const btnRSVP = document.getElementById("btnRSVP");
 
-                    if (btnRSVP) {
-
-                        btnRSVP.click();
-
-                    } else {
-
-                        console.error(
-                            "No se encontró #btnRSVP."
-                        );
-                    }
+                if (btnRSVP) {
+                    btnRSVP.click();
+                } else {
+                    console.error("No se encontró #btnRSVP.");
                 }
-            );
+            });
     }
 
     /* =========================
-       MODAL DE ERROR
+       MENSAJE FAMILIAS APOYADORAS
+    ========================= */
+
+    function mostrarModalAgradecimiento() {
+
+        modal.innerHTML = `
+            <div class="regalos-overlay"></div>
+
+            <div class="regalos-box">
+
+                <div class="regalos-icon">🤍</div>
+
+                <h3>
+                    Con mucho cariño, gracias por estar con nosotros.
+                </h3>
+
+                <div class="regalos-divider"></div>
+
+                <p>
+                    Su apoyo, cariño y generosidad ya forman
+                    parte de este día tan especial para nosotros.
+                </p>
+
+                <p>
+                    <strong>
+                        Ya nos han apoyado de muchas maneras
+                        y no es necesario que nos obsequien nada más.
+                    </strong>
+                </p>
+
+                <p>
+                    Lo que han hecho por nosotros lo recibimos
+                    con muchísimo agradecimiento y lo llevamos
+                    en el corazón.
+                </p>
+
+                <p>
+                    Gracias por acompañarnos y ser parte
+                    de nuestra historia. 💙
+                </p>
+
+                <p class="regalos-firma">
+                    Con cariño,<br>
+                    <strong>Lore & Jehú</strong>
+                </p>
+
+                <button
+                    type="button"
+                    id="cerrarRegalos"
+                    class="btn btn-primary">
+                    CONTINUAR CON LA INVITACIÓN
+                </button>
+
+            </div>
+        `;
+
+        abrirModal();
+
+        document.getElementById("cerrarRegalos")
+            .addEventListener("click", cerrarModal);
+
+        modal.querySelector(".regalos-overlay")
+            .addEventListener("click", cerrarModal);
+    }
+
+    /* =========================
+       MENSAJE DE ERROR
     ========================= */
 
     function mostrarModalError() {
@@ -360,13 +257,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
             <div class="regalos-box">
 
-                <div class="regalos-icon">
-                    🤍
-                </div>
+                <div class="regalos-icon">🤍</div>
 
-                <h3>
-                    Un momento, por favor
-                </h3>
+                <h3>Un momento, por favor</h3>
 
                 <div class="regalos-divider"></div>
 
@@ -390,21 +283,129 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        modal.classList.add("active");
+        abrirModal();
 
-        document
-            .getElementById("cerrarErrorRegalos")
-            .addEventListener(
-                "click",
-                cerrarModalRegalos
-            );
+        document.getElementById("cerrarErrorRegalos")
+            .addEventListener("click", cerrarModal);
 
-        document
-            .querySelector("#regalosModal .regalos-overlay")
-            .addEventListener(
-                "click",
-                cerrarModalRegalos
-            );
+        modal.querySelector(".regalos-overlay")
+            .addEventListener("click", cerrarModal);
     }
+
+    /* =========================
+       VALIDAR INVITADO
+    ========================= */
+
+    async function validarInvitado() {
+
+        const invitadoId = localStorage.getItem("invitadoId");
+        const codigo = localStorage.getItem("codigoPrivado");
+
+        if (!invitadoId || !codigo) {
+            return null;
+        }
+
+        const respuesta = await consultarServidor({
+            accion: "validar",
+            id: invitadoId,
+            codigo: codigo
+        });
+
+        if (!respuesta || !respuesta.ok) {
+            return null;
+        }
+
+        return respuesta;
+    }
+
+    /* =========================
+       CLICK MESA DE REGALOS
+    ========================= */
+
+    btnMesa.addEventListener("click", async (e) => {
+
+        e.preventDefault();
+
+        /* =========================
+           COMPROBAR CONFIRMACIÓN
+        ========================= */
+
+        const invitadoId = localStorage.getItem("invitadoId");
+
+        const rsvpConfirmado =
+            localStorage.getItem(`rsvpConfirmacion_${invitadoId}`);
+
+        let confirmacion = null;
+
+        try {
+
+            if (rsvpConfirmado) {
+                confirmacion = JSON.parse(rsvpConfirmado);
+            }
+
+        } catch (error) {
+            console.error("Error leyendo confirmación local:", error);
+        }
+
+        if (
+            !invitadoId ||
+            !confirmacion ||
+            confirmacion.confirmado !== true
+        ) {
+
+            mostrarModalRSVPPendiente();
+
+            return;
+        }
+
+        /* =========================
+           VALIDAR INVITADO EN SHEETS
+        ========================= */
+
+        try {
+
+            const invitado = await validarInvitado();
+
+            if (!invitado) {
+                mostrarModalError();
+                return;
+            }
+
+            /* =========================
+               VERIFICAR FAMILIA BLOQUEADA
+            ========================= */
+
+            const nombreFamilia = normalizarTexto(
+                invitado.familia || invitado.nombre
+            );
+
+            const bloqueada = FAMILIAS_BLOQUEADAS.some(
+                familia => normalizarTexto(familia) === nombreFamilia
+            );
+
+            if (bloqueada) {
+
+                mostrarModalAgradecimiento();
+
+                return;
+            }
+
+            /* =========================
+               ABRIR AMAZON
+            ========================= */
+
+            window.open(
+                URL_MESA_REGALOS,
+                "_blank",
+                "noopener"
+            );
+
+        } catch (error) {
+
+            console.error("Mesa de Regalos:", error);
+
+            mostrarModalError();
+        }
+    });
 
 });

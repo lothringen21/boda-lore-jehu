@@ -233,6 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     return;
                 }
 
+                
                 codigoActual = codigo;
 
                 invitadoActual.nombre =
@@ -240,6 +241,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 pasesActuales = Number(respuesta.pasesAsignados);
                 mesaActual = respuesta.mesa;
+
+                /* =========================
+                GUARDAR DATOS PARA MESA DE REGALOS
+                ========================= */
+
+                localStorage.setItem(
+                    "invitadoId",
+                    String(invitadoActual.id)
+                );
+
+                localStorage.setItem(
+                    "codigoPrivado",
+                    codigoActual
+                );
+
 
                 if (!Number.isInteger(pasesActuales) || pasesActuales < 1) {
                     document.getElementById("mensajeRSVP").textContent =
