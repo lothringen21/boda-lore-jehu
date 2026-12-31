@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html l
+ng="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lore & Jehú | 14 Marzo 2027</title>
+<link rel="icon" type="image/png" href="assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/calendar.css">
+<link rel="stylesheet" href="assets/css/rsvp.css">
+<link rel="stylesheet" href="assets/css/regalos.css">
+<link rel="stylesheet" href="assets/css/premium.css">
+<link rel="stylesheet" href="assets/css/countdown.css">
+</head>
+<body>
+
+    <!-- ================= INTRO CINEMATOGRÁFICA ================= -->
+
+    <div id="intro">
+
+        <!-- DESTELLOS Y ESTRELLITAS -->
+        <div class="intro-stars">
+            <span class="intro-star star-white star-1"></span>
+            <span class="intro-star star-white star-2"></span>
+            <span class="intro-star star-white star-3"></span>
+            <span class="intro-star star-white star-4"></span>
+    
+            <span class="intro-star star-gold star-5"></span>
+            <span class="intro-star star-gold star-6"></span>
+            <span class="intro-star star-gold star-7"></span>
+            <span class="intro-star star-white star-8"></span>
+        </div>
+    
+        <div class="intro-content">
+            <p id="introTexto"></p>
+        </div>
+    
+    </div>
+<audio id="musica" preload="auto" loop>
+    <source src="assets/musica/The Room [Instrumental].mp3" type="audio/mpeg">
+</audio>
+
+<header id="hero">
+    <div class="overlay"></div>
+    <div class="hero-content">
+        <h2>Nos Casamos</h2>
+        <h1>Lore &amp; Jehú</h1>
+        <p class="fecha">14 · Marzo · 2027</p>
+        <button
+            id="btnAbrir"
+            class="hero-seal"
+            type="button"
+            aria-label="Abrir invitación">
+
+            <span class="monograma">L &amp; J</span>
+
+            <span class="abrir-texto">
+                ABRIR INVITACIÓN
+            </span>
+
+            <span class="abrir-decoracion">
+                <span class="linea"></span>
+                <span class="corazon">♡</span>
+                <span class="linea"></span>
+            </span>
+        </button>
+    </div>
+</header>
+
+<main id="contenido">
+
+    <section id="historia" class="card fade-up">
+        <h2>Nuestra Historia</h2>
+        <img
+            class="flourish"
+            src="assets/icons/premium/flourish.svg"
+            alt="">
+        <img
+            src="assets/img/loreyjehu.png"
+            alt="Lore y Jehú">
+        <p>
+            Dicen que el amor verdadero siempre encuentra el camino de regreso.
+            Nos conocimos en la adolescencia, cuando la vida apenas comenzaba
+            y sin saberlo nació un cariño que el tiempo guardó en silencio.
+            Veinte años después nuestros caminos volvieron a encontrarse y
+            comprendimos que hay sentimientos que nunca desaparecen; solamente
+            esperan el momento perfecto para renacer.
+            Hoy elegimos caminar juntos para escribir el resto de nuestra historia
+            como uno solo.
+        </p>
+    </section>
+
+    <section id="frase" class="card fade-up">
+        <blockquote>
+        "Mejor son dos que uno solo, porque tienen un mayor beneficio por su duro trabajo. (...) Y una cuerda triple no se rompe fácilmente."
+        <br><br><strong>Eclesiastés 4:9 y 12b</strong>
+        </blockquote>
+    </section>
+
+    <section id="countdown" class="card fade-up">
+        <h2>Nuestra cuenta regresiva</h2>
+        <p class="countdown-subtitle">
+            Cada día nos acerca al momento en que comenzaremos una nueva historia juntos.
+        </p>
+    
+        <div class="contador">
+            <div class="contador-card">
+                <span id="dias">000</span>
+                <small>Días</small>
+            </div>
+    
+            <div class="contador-card">
+                <span id="horas">00</span>
+                <small>Horas</small>
+            </div>
+    
+            <div class="contador-card">
+                <span id="minutos">00</span>
+                <small>Minutos</small>
+            </div>
+    
+            <div class="contador-card">
+                <span id="segundos">00</span>
+                <small>Segundos</small>
+            </div>
+    
+        </div>
+    
+        <p id="fraseCountdown" class="countdown-message">
+            "El amor verdadero siempre encuentra el momento perfecto."
+        </p>
+    
+    </section>
+
+    <section id="fecha" class="card fade-up">
+        <h2>Reserva la fecha</h2>
+        <img
+        class="flourish calendario-flourish"
+        src="assets/icons/premium/flourish.svg"
+        alt="">
+        <div class="fecha-card">
+            <div class="fecha-header">
+                <span class="mes">MARZO</span>
+                <span class="anio">2027</span>
+            </div>
+            <div class="dias-semana">
+                <span>L</span>
+                <span>M</span>
+                <span>M</span>
+                <span>J</span>
+                <span>V</span>
+                <span>S</span>
+                <span>D</span>
+            </div>
+    
+            <div class="dias-calendario">
+                <span>1</span>
+                <span>2</span>
+                <span>3</span>
+                <span>4</span>
+                <span>5</span>
+                <span>6</span>
+                <span>7</span>
+            
+                <span>8</span>
+                <span>9</span>
+                <span>10</span>
+                <span>11</span>
+                <span>12</span>
+                <span>13</span>
+            
+                <span class="dia-boda">
+                    <svg class="corazon-contorno" viewBox="0 0 100 100">
+                        <path d="M50 88 C40 75 8 53 8 30 C8 8 36 2 50 25 C64 2 92 8 92 30 C92 53 60 75 50 88 Z"/>
+                    <text x="50" y="49" text-anchor="middle" dominant-baseline="middle">14</text>
+                    </svg>
+                </span>
+            
+                <span>15</span>
+                <span>16</span>
+                <span>17</span>
+                <span>18</span>
+                <span>19</span>
+                <span>20</span>
+                <span>21</span>
+            
+                <span>22</span>
+                <span>23</span>
+                <span>24</span>
+                <span>25</span>
+                <span>26</span>
+                <span>27</span>
+                <span>28</span>
+            
+                <span>29</span>
+                <span>30</span>
+                <span>31</span>
+            </div>
+    
+        </div>
+    
+        <button id="abrirCalendario" class="btn btn-primary">
+            <svg
+                class="icono-calendario"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#E7D8BE"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+        
+                <rect x="3" y="5" width="18" height="16" rx="2.5"/>
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+        
+                <path
+                    d="M12 17.5s-3-1.8-3-3.7a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 1.9-3 3.7-3 3.7z"
+                    fill="#E7D8BE"
+                    stroke="#E7D8BE"/>
+            </svg>
+        
+            <span>Agregar a mi calendario</span>
+        </button>
+    
+    </section>
+
+    <section id="ubicacion" class="card fade-up">
+        <h2>Discurso y Recepción</h2>
+        <h3>Jardín de Eventos "Los Limones"</h3>
+        <p>C. Miranda S/N, Zoquiapan, Ixtapaluca, Estado de México.</p>
+        <a class="btn btn-primary" target="_blank" rel="noopener" href="https://maps.app.goo.gl/4RDJLh2SUrGMzWwE6">Ver ubicación</a>
+    </section>
+
+    <section id="timeline" class="card fade-up">
+        <h2>Así celebraremos este día</h2>
+        <p class="timeline-subtitle">
+            Cada momento ha sido preparado con mucho cariño para compartir una tarde inolvidable junto a ustedes.
+        </p>
+        <img
+        class="flourish"
+        src="assets/icons/premium/flourish.svg"
+        alt="">
+        <div class="timeline">
+            <div class="timeline-progress"></div>
+            <div class="timeline-item left fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/users.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">2:30 PM</p>
+                    <h3>Recepción de invitados</h3>
+                </div>
+            </div>
+            <div class="timeline-item right fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/gem.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">3:00 PM</p>
+                    <h3>Discurso de boda</h3>
+                </div>
+            </div>
+            <div class="timeline-item left fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/camera.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">3:30 PM</p>
+                    <h3>Felicitaciones y fotografías</h3>
+                </div>
+            </div>
+            <div class="timeline-item right fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/utensils.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">4:30 PM</p>
+                    <h3>Comida</h3>
+                </div>
+            </div>
+            <div class="timeline-item left fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/heart-handshake.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">6:30 PM</p>
+                    <h3>Vals</h3>
+                </div>
+            </div>
+            <div class="timeline-item right fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/cake-slice.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">7:00 PM</p>
+                    <h3>Mesa de dulces</h3>
+                </div>
+            </div>
+            <div class="timeline-item left fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/music-4.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">7:00 PM - 9:00 PM</p>
+                    <h3>Baile y celebración</h3>
+                </div>
+            </div>
+            <div class="timeline-item right fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/flower.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">9:30 PM</p>
+                    <h3>Agradecimiento y despedida</h3>
+                </div>
+            </div>
+            <div class="timeline-item left fade-up">
+                <div class="timeline-icon">
+                    <img src="assets/icons/log-out.svg" alt="">
+                </div>
+                <div class="timeline-content">
+                    <p class="hora">10:00 PM</p>
+                    <h3>Salida de invitados</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dress" class="card fade-up">
+        <h2>Dress Code</h2>
+        <p>Casual</p>
+        <img src="assets/img/dress-code.png" alt="Dress Code">
+    </section>
+
+    <section id="rsvp" class="card fade-up">
+
+            <h2>Confirma tu asistencia</h2>
+            <img
+            class="flourish"
+            src="assets/icons/premium/flourish.svg"
+            alt="">
+            <p>Nos hará muy felices contar con tu presencia. Por favor, da click en el siguente botón.</p>
+            <button
+                id="btnRSVP" class="btn btn-primary"> Confirmar asistencia
+            </button>
+
+        </section>
+    <section id="regalos" class="card fade-up">
+        <h2>Mesa de Regalos</h2>
+        <img
+        class="flourish"
+        src="assets/icons/premium/flourish.svg"
+        alt="">
+        <p>Lo más importante para nosotros es compartir este día con ustedes.
+            Si desean hacernos un obsequio, hemos preparado una lista de sugerencias en Amazon. Pueden elegir algo de ahí o adquirirlo donde les sea más conveniente. Sin embargo, no se sientan comprometidos; su compañía será siempre nuestro mejor regalo.</p>
+            <a
+            id="btnMesaRegalos" class="btn btn-primary" href="https://www.amazon.com.mx/wedding/guest-view/3H4P01EBMVYRY" target="_blank" rel="noopener">
+            Ver Mesa de Regalos
+        </a>
+    </section>
+
+    <section id="galeria" class="card fade-up">
+        <h2>Nuestros Recuerdos</h2>
+        <div class="polaroids">
+            <div class="foto foto1">
+                <img src="assets/img/recuerdos/1775193672933.png" alt="">
+            </div>
+            <div class="foto foto2">
+                <img src="assets/img/recuerdos/file_00000000a5a881fdac37fd1594704803.png" alt="">
+            </div>
+            <div class="foto foto3">
+                <img src="assets/img/recuerdos/file_000000004bdc81fd9ae68ba2d3e64f28.png" alt="">
+            </div>
+            <div class="foto foto4">
+                <img src="assets/img/recuerdos/Snapchat-1101182445.jpg" alt="">
+            </div>
+            <div class="foto foto5">
+                <img src="assets/img/recuerdos/file_00000000efcc81f584def45d3cb113b3.png" alt="">
+            </div>
+            <div class="foto foto6">
+                <img src="assets/img/recuerdos/IMG_20261227_202143982.jpg" alt="">
+            </div>
+            <div class="foto foto7">
+                <img src="assets/img/recuerdos/Snapchat-503001662.jpg" alt="">
+            </div>
+            <div class="foto foto8">
+                <img src="assets/img/recuerdos/Snapchat-1334908120.jpg" alt="">
+            </div>
+        </div>
+    </section>
+
+    
+<section id="info" class="card fade-up">
+
+    <h2>Información Importante</h2>
+
+    <img
+        class="flourish"
+        src="assets/icons/premium/flourish.svg"
+        alt="">
+
+    <div class="info-grid">
+
+        <article class="info-card">
+            <h3><span class="info-icon">👶</span> Los pequeños también son parte de esta celebración</h3>
+            <p>
+                Para que todos disfrutemos de un ambiente agradable y seguro,
+                agradecemos a mamá y papá acompañarlos y supervisarlos durante
+                todo el evento.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">📸</span> Comparte tus momentos</h3>
+            <p>
+                Escanea el código QR para subir las fotografías que tomes
+                durante la celebración y así construir juntos un recuerdo
+                inolvidable.
+            </p>
+
+            <div class="qr-container">
+                <img
+                    class="qr-code"
+                    src="assets/img/qr-fotos.svg"
+                    alt="QR para compartir fotografías">
+            </div>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">⏰</span> Puntualidad</h3>
+            <p>
+                Hemos preparado cada momento con mucho cariño.
+                La puerta cerrará a las 2:50 p. m. y no se permitirá
+                el acceso después de las 3:00 p. m. Por respeto a los
+                organizadores, no podremos abrir nuevamente.
+                Gracias por su comprensión.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">💌</span> Confirmación de asistencia</h3>
+            <p>
+                Agradecemos confirmar tu asistencia antes del 5 de marzo.
+                Después de esta fecha, los códigos de invitación expirarán
+                y los lugares que no hayan sido confirmados dejarán
+                de estar disponibles.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">🎟️</span> Invitación personal</h3>
+            <p>
+                Hemos reservado un lugar especialmente para ti.
+                Te pedimos respetar el número de invitados asignado
+                en tu invitación. ¡Gracias por acompañarnos!
+            </p>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">🥂</span> Consumo responsable</h3>
+            <p>
+                Queremos que todos disfrutemos de esta celebración
+                y creemos recuerdos inolvidables. Si decides consumir
+                bebidas alcohólicas, te pedimos hacerlo con moderación
+                y responsabilidad. ¡Celebremos con alegría y cuidémonos
+                entre todos!
+            </p>
+        </article>
+
+        <article class="info-card">
+            <h3><span class="info-icon">🚗</span> Estacionamiento</h3>
+            <p>
+                Nuestro lugar de celebración no cuenta con estacionamiento
+                propio, por lo que te recomendamos llegar con anticipación
+                para encontrar lugar en los alrededores.
+                ¡Gracias por tu comprensión!
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+    <section id="monograma-final" class="fade-up">
+
+        <p class="monograma-frase">
+                Gracias por ser parte de nuestra historia
+        </p>
+
+        <img
+            class="monograma-img"
+            src="assets/img/monograma-final.png"
+            alt="Monograma de Lore y Jehú con hortensias azules">
+
+        <p class="monograma-nombres">
+                Lore &amp; Jehú
+        </p>
+
+        <p class="monograma-fecha">
+                14 · Marzo · 2027
+        </p>
+
+    </section>
+
+</main>
+
+
+<script type="module" src="assets/js/app.js"></script>
+
+
+<div id="visor" class="visor">
+    <div class="visor-overlay"></div>
+    <img id="visorImg" src="" alt="">
+    <button id="cerrarVisor">&times;</button>
+</div>
+
+
+<div id="calendarModal" class="calendar-modal">
+
+    <div class="calendar-box">
+
+        <!-- Icono calendario + corazón integrado -->
+        <div class="calendar-icon">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 viewBox="0 0 64 64"
+                 width="52"
+                 height="52"
+                 fill="none"
+                 stroke="#184A9C"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="8" y="13" width="48" height="43" rx="6"/>
+                <path d="M8 25h48"/>
+                <path d="M20 7v12M44 7v12"/>
+
+                <path d="M32 45s-11-6.5-11-13a6 6 0 0 1 11-3
+                         a6 6 0 0 1 11 3c0 6.5-11 13-11 13z"
+                      fill="#E7D8BE"
+                      stroke="#184A9C"/>
+            </svg>
+        </div>
+
+        <h3>Agregar al calendario</h3>
+
+        <img class="calendar-divider"
+             src="assets/icons/divider.svg"
+             alt="">
+
+        <p>Elige tu calendario favorito.</p>
+
+        <div class="calendar-list">
+
+            <a id="googleCalendar"
+               class="calendar-option"
+               target="_blank"
+               rel="noopener">
+
+                <div class="calendar-left">
+                    <img src="assets/icons/Google.svg" alt="Google">
+                    <span>Google Calendar</span>
+                </div>
+
+                <span class="calendar-arrow">›</span>
+
+            </a>
+
+            <a id="appleCalendar"
+               class="calendar-option"
+               href="#">
+
+                <div class="calendar-left">
+                    <img src="assets/icons/Apple.svg" alt="Apple">
+                    <span>Apple / iPhone (.ics)</span>
+                </div>
+
+                <span class="calendar-arrow">›</span>
+
+            </a>
+
+            <a id="outlookCalendar"
+               class="calendar-option"
+               target="_blank"
+               rel="noopener">
+
+                <div class="calendar-left">
+                    <img src="assets/icons/Outlook.svg" alt="Outlook">
+                    <span>Outlook</span>
+                </div>
+
+                <span class="calendar-arrow">›</span>
+
+            </a>
+
+        </div>
+
+        <button id="cerrarCalendar" class="calendar-close">
+            Cancelar
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+</div>
+
+
+<div id="rsvpModal" class="rsvp-modal">
+    <div class="rsvp-box">
+
+        <button id="cerrarRSVP" type="button" class="rsvp-cerrar">×</button>
+
+        <div class="rsvp-icon">💌</div>
+
+        <div id="resultadoRSVP"></div>
+
+    </div>
+</div>
+
+
+</div>
+<script src="assets/js/rsvp.js"></script>
+<script src="assets/js/regalos.js"></script>
+</body>
+</html>

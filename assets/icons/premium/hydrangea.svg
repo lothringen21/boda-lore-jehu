@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg
+xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 170 170">
+
+<!-- pétalos -->
+
+<g fill="#C9DDF6">
+
+<circle cx="85" cy="42" r="10"/>
+
+<circle cx="65" cy="55" r="10"/>
+
+<circle cx="105" cy="55" r="10"/>
+
+<circle cx="52" cy="78" r="10"/>
+
+<circle cx="85" cy="75" r="10"/>
+
+<circle cx="118" cy="78" r="10"/>
+
+<circle cx="62" cy="104" r="10"/>
+
+<circle cx="85" cy="112" r="10"/>
+
+<circle cx="108" cy="104" r="10"/>
+
+</g>
+
+<!-- centro -->
+
+<g fill="#C8A96A">
+
+<circle cx="85" cy="42" r="1.8"/>
+
+<circle cx="65" cy="55" r="1.8"/>
+
+<circle cx="105" cy="55" r="1.8"/>
+
+<circle cx="52" cy="78" r="1.8"/>
+
+<circle cx="85" cy="75" r="1.8"/>
+
+<circle cx="118" cy="78" r="1.8"/>
+
+<circle cx="62" cy="104" r="1.8"/>
+
+<circle cx="85" cy="112" r="1.8"/>
+
+<circle cx="108" cy="104" r="1.8"/>
+
+</g>
+
+</svg>

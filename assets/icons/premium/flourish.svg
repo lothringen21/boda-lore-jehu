@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 500 120"
+     fill="none">
+
+<g
+stroke="currentColor"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round">
+
+    <!-- Línea izquierda -->
+    <path d="M25 60
+             C95 60 135 60 195 60"/>
+
+    <!-- Línea derecha -->
+    <path d="M305 60
+             C365 60 405 60 475 60"/>
+
+    <!-- Rama izquierda -->
+    <path d="M195 60
+             C175 45 165 30 160 12"/>
+
+    <path d="M195 60
+             C175 75 165 90 160 108"/>
+
+    <!-- Rama derecha -->
+    <path d="M305 60
+             C325 45 335 30 340 12"/>
+
+    <path d="M305 60
+             C325 75 335 90 340 108"/>
+
+    <!-- Hojas -->
+    <ellipse cx="168" cy="24" rx="7" ry="3" transform="rotate(-35 168 24)"/>
+    <ellipse cx="175" cy="41" rx="7" ry="3" transform="rotate(-10 175 41)"/>
+
+    <ellipse cx="332" cy="24" rx="7" ry="3" transform="rotate(35 332 24)"/>
+    <ellipse cx="325" cy="41" rx="7" ry="3" transform="rotate(10 325 41)"/>
+
+    <ellipse cx="168" cy="96" rx="7" ry="3" transform="rotate(35 168 96)"/>
+    <ellipse cx="332" cy="96" rx="7" ry="3" transform="rotate(-35 332 96)"/>
+
+</g>
+
+<!-- Hortensia -->
+<g fill="#C9DDF6">
+
+<circle cx="250" cy="52" r="7"/>
+<circle cx="238" cy="58" r="7"/>
+<circle cx="262" cy="58" r="7"/>
+<circle cx="244" cy="70" r="7"/>
+<circle cx="256" cy="70" r="7"/>
+
+</g>
+
+<!-- Centro dorado -->
+
+<circle
+cx="250"
+cy="62"
+r="2.5"
+fill="#C8A96A"/>
+
+</svg>

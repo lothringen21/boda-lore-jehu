@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 260 220"
+    fill="none">
+
+    <g fill="currentColor">
+
+        <!-- L -->
+        <text
+            x="78"
+            y="105"
+            text-anchor="middle"
+            font-family="Cormorant Infant, serif"
+            font-size="74"
+            font-weight="600">
+            L
+        </text>
+
+        <!-- J -->
+        <text
+            x="182"
+            y="105"
+            text-anchor="middle"
+            font-family="Cormorant Infant, serif"
+            font-size="74"
+            font-weight="600">
+            J
+        </text>
+
+        <!-- & -->
+        <text
+            x="130"
+            y="165"
+            text-anchor="middle"
+            font-family="Cormorant Infant, serif"
+            font-size="42"
+            font-style="italic">
+            
+        </text>
+
+    </g>
+
+</svg>

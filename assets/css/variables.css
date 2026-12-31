@@ -1,0 +1,22 @@
+:root{
+    --primary:#184A9C;
+    --primary-dark:#0B2E63;
+    --gold:#C8A96A;
+    --text:#20324A;
+    --white:#FFFFFF;
+    --background:#F8F8F8;
+    --text-light:#6B7280;
+    --border:#E6ECF5;
+    --primary-light:#DCE6F5;
+    --shadow:
+        0 18px 40px rgba(0,0,0,.08);
+    --shadow-hover:
+        0 22px 45px rgba(24,74,156,.15);
+    --radius:24px;
+    --radius-button:16px;
+    --radius-modal:28px;
+    --transition:.35s;
+    --container:1100px;
+    --section-space:90px;
+    --card-padding:28px;
+}

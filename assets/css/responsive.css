@@ -1,0 +1,17 @@
+@media(max-width:768px){
+    .timeline::before{
+        left:25px;
+    }
+    
+    .left,
+    .right{
+        left:0;
+        text-align:left;
+    }
+    
+    .left::before,
+    .right::before{
+        left:15px;
+    }
+    
+}

@@ -1,0 +1,262 @@
+/*==================================================
+PREMIUM
+Lore & Jehú
+==================================================*/
+
+/*------------------------------------------
+MONOGRAMA
+------------------------------------------*/
+
+.monograma{
+    width:100px;
+    margin:0 auto 32px;
+    opacity:.95;
+    transition:
+        transform .35s ease,
+        opacity .35s ease;
+}
+
+.monograma:hover{
+
+    transform:scale(1.04);
+    opacity:1;
+
+}
+
+
+/*==================================================
+MONOGRAMA FINAL
+CIERRE DE LA INVITACIÓN
+==================================================*/
+
+#monograma-final{
+    text-align:center;
+    padding:70px 20px 90px;
+}
+
+/* FRASE DE CIERRE */
+
+.monograma-frase{
+    font-family:'Montserrat',sans-serif;
+    font-size:1rem;
+    letter-spacing:2px;
+    color:#20324A;
+    margin-bottom:30px;
+    line-height:1.8;
+}
+
+/* IMAGEN DEL MONOGRAMA */
+
+.monograma-img{
+    display:block;
+    width:100%;
+    max-width:420px;
+    height:auto;
+    margin:0 auto;
+    border-radius:20px;
+    filter:drop-shadow(0 12px 24px rgba(32,50,74,.10));
+    transition:transform .4s ease;
+}
+
+.monograma-img:hover{
+    transform:scale(1.02);
+}
+
+/* NOMBRES */
+
+.monograma-nombres{
+    font-family:'Parisienne',cursive;
+    font-size:2.8rem;
+    color:#244E91;
+    margin:25px 0 10px;
+}
+
+/* FECHA */
+
+.monograma-fecha{
+    font-family:'Montserrat',sans-serif;
+    font-size:.85rem;
+    letter-spacing:4px;
+    color:#7B8290;
+    margin:0;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+    #monograma-final{
+        padding:50px 15px 70px;
+    }
+
+    .monograma-frase{
+        font-size:.9rem;
+        letter-spacing:1.5px;
+    }
+
+    .monograma-img{
+        max-width:340px;
+    }
+
+    .monograma-nombres{
+        font-size:2.4rem;
+    }
+
+    .monograma-fecha{
+        font-size:.75rem;
+        letter-spacing:3px;
+    }
+
+}
+
+
+/*==================================================
+FLOURISH
+Lore & Jehú
+==================================================*/
+
+.flourish{
+
+    display:block;
+    width:130px;
+    margin:22px auto 34px;
+    opacity:.92;
+    transition:
+        transform .45s ease,
+        opacity .45s ease,
+        filter .45s ease;
+}
+
+.flourish:hover{
+
+    transform:translateY(-3px);
+    opacity:1;
+    filter:drop-shadow(
+        0 6px 12px rgba(200,169,106,.35)
+    );
+}
+
+/*------------------------------------------
+VARIANTES
+------------------------------------------*/
+
+.calendario-flourish{
+
+    width:135px;
+    margin:18px auto 34px;
+
+}
+
+#timeline .flourish{
+
+    width:125px;
+    margin:20px auto 30px;
+
+}
+
+#rsvp .flourish{
+
+    width:115px;
+    margin:14px auto 30px;
+
+}
+
+/*==================================================
+HORTENSIA
+==================================================*/
+
+.hydrangea{
+
+    width:90px;
+    display:block;
+    opacity:.95;
+    transition:
+        transform .45s ease,
+        opacity .45s ease;
+}
+
+.hydrangea:hover{
+    transform:rotate(-3deg) scale(1.06);
+    opacity:1;
+}
+
+/*==================================================
+HORTENSIA FINAL
+==================================================*/
+
+#final{
+
+    position:relative;
+    overflow:hidden;
+
+}
+
+.hydrangea-final{
+
+    position:absolute;
+    top:28px;
+    right:30px;
+    width:80px;
+    opacity:.18;
+    pointer-events:none;
+    transition:
+        transform .8s ease,
+        opacity .8s ease;
+}
+
+#final:hover .hydrangea-final{
+
+    transform:rotate(-8deg) scale(1.08);
+    opacity:.28;
+
+}
+
+/*==================================================
+BRANCH
+==================================================*/
+
+.branch{
+
+    position:absolute;
+    width:120px;
+    opacity:.12;
+    pointer-events:none;
+    transition:
+        transform .6s ease,
+        opacity .6s ease;
+}
+
+.card:hover .branch{
+    opacity:.22;
+}
+
+/*==================================================
+HERO PREMIUM
+==================================================*/
+
+.hero-brand{
+    display:flex;
+    justify-content:center;
+    margin-bottom:26px;
+}
+
+.hero-flourish{
+    width:170px;
+    opacity:.95;
+}
+
+#final img.monograma{
+    width:100px !important;
+    max-width:100px;
+    height:auto;
+    display:block;
+    margin:0 auto 32px;
+}
+
+#monograma-final .monograma-img{
+    width:100%;
+    max-width:280px;
+    height:auto;
+    display:block;
+    margin:0 auto 32px;
+}

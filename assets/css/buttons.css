@@ -1,0 +1,56 @@
+/*==================================================
+BOTONES GENERALES
+==================================================*/
+
+.btn{
+
+    display:inline-flex;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:18px 36px;
+
+    border-radius:50px;
+
+    font-weight:600;
+
+    transition:var(--transition);
+
+}
+
+
+/*==================================================
+BOTÓN PRIMARIO
+==================================================*/
+
+.btn-primary{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+
+.btn-primary:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:var(--shadow);
+
+}
+
+
+/*==================================================
+FOCUS
+==================================================*/
+
+.btn:focus-visible{
+
+    outline:none;
+
+    box-shadow:
+        0 0 0 4px rgba(24,74,156,.18);
+
+}

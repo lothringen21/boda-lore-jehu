@@ -1,0 +1,301 @@
+
+/*==================================================
+COUNTDOWN 9.0
+LORE & JEHÚ
+Hortensias + contenido protegido en zona central
+==================================================*/
+
+#countdown {
+    text-align: center;
+    padding: 65px 25px;
+    background-color: #FCFBF9;
+    background-image: url("../img/countdown-hydrangeas.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    position: relative;
+    isolation: isolate;
+}
+
+/* TÍTULO */
+
+#countdown h2 {
+    font-family: "Cormorant Infant", serif;
+    font-size: 2.5rem;
+    color: #184A9C;
+    font-weight: 600;
+    max-width: 85%;
+    margin: 0 auto 25px;
+    padding: 0 10px;
+    line-height: 1.2;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* TEXTO INTRODUCTORIO */
+
+#countdown .countdown-subtitle {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    max-width: 78%;
+    margin: 0 auto 40px;
+    padding: 0 8px;
+    line-height: 1.7;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* CONTADOR */
+
+#countdown .contador {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 78%;
+    max-width: 520px;
+    margin: 0 auto;
+    gap: 0;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* COLUMNAS */
+
+#countdown .contador-card {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 10px 2px;
+    box-shadow: none;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-width: 0;
+}
+
+/* SEPARADORES DORADOS */
+
+#countdown .contador-card:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 15%;
+    height: 70%;
+    width: 1px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        #C8A96B,
+        transparent
+    );
+}
+
+/* NÚMEROS */
+
+#countdown .contador-card span {
+    display: block;
+    font-family: "Cormorant Infant", serif;
+    font-size: 3.2rem;
+    color: #184A9C;
+    font-weight: 500;
+    line-height: 1.1;
+    text-align: center;
+    white-space: nowrap;
+    transition: transform .35s ease, opacity .35s ease;
+}
+
+/* ETIQUETAS */
+
+#countdown .contador-card small {
+    display: block;
+    margin-top: 12px;
+    font-family: "Montserrat", sans-serif;
+    font-size: .78rem;
+    letter-spacing: .2px;
+    text-transform: none;
+    color: #6B7280;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* FRASE FINAL */
+
+#countdown .countdown-message {
+    font-family: "Cormorant Infant", serif;
+    font-size: 1.4rem;
+    color: #184A9C;
+    font-style: italic;
+    max-width: 72%;
+    margin: 40px auto 0;
+    padding: 0 8px;
+    text-align: center;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+    transition: opacity .5s ease;
+}
+
+/* ANIMACIÓN */
+
+#countdown .contador-card span.flip {
+    transform: translateY(4px);
+    opacity: .35;
+}
+
+/* TABLETS */
+
+@media (max-width: 768px) {
+
+    #countdown {
+        padding: 55px 20px;
+    }
+
+    #countdown h2 {
+        font-size: 2.2rem;
+        max-width: 82%;
+    }
+
+    #countdown .countdown-subtitle {
+        font-size: .9rem;
+        max-width: 78%;
+        margin-bottom: 35px;
+    }
+
+    #countdown .contador {
+        width: 78%;
+    }
+
+    #countdown .contador-card span {
+        font-size: 2.7rem;
+    }
+
+    #countdown .contador-card small {
+        font-size: .72rem;
+    }
+
+    #countdown .countdown-message {
+        font-size: 1.25rem;
+        max-width: 72%;
+        margin-top: 35px;
+    }
+}
+
+/* MÓVILES 425px Y 375px */
+
+@media (max-width: 480px) {
+
+    #countdown {
+        padding: 65px 15px 55px;
+        background-position: center;
+        background-size: 100% 100%;
+    }
+
+    #countdown h2 {
+        font-size: clamp(1.45rem, 5vw, 1.85rem);
+        max-width: 75%;
+        margin: 0 auto 25px;
+        line-height: 1.2;
+    }
+
+    #countdown .countdown-subtitle {
+        font-size: .82rem;
+        max-width: 72%;
+        margin: 0 auto 40px;
+        line-height: 1.65;
+    }
+
+    #countdown .contador {
+        width: 80%;
+        max-width: 310px;
+        transform: translateX(-8px);
+    }
+
+    #countdown .contador-card {
+        padding: 10px 1px;
+    }
+
+    #countdown .contador-card span {
+        font-size: clamp(1.7rem, 6.5vw, 2.1rem);
+    }
+
+    #countdown .contador-card small {
+        font-size: .63rem;
+        margin-top: 10px;
+    }
+
+    #countdown .countdown-message {
+        font-size: 1.05rem;
+        max-width: 68%;
+        margin: 40px auto 0;
+        line-height: 1.6;
+    }
+}
+
+/*==================================================
+MÓVILES PEQUEÑOS 320px
+AJUSTE PARA LIBERAR LA ZONA DE HORTENSIAS
+==================================================*/
+
+@media (max-width: 380px) {
+
+    #countdown {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    #countdown .contador {
+        width: 82%;
+        max-width: 280px;
+        margin: 0 auto;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        transform: translateX(-15px);
+    }
+
+    #countdown .contador-card {
+        min-width: 0;
+        padding: 10px 0;
+        overflow: visible;
+    }
+
+    #countdown .contador-card span {
+        font-size: 1.65rem;
+        white-space: nowrap;
+    }
+
+    #countdown .contador-card small {
+        font-size: .58rem;
+        margin-top: 10px;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    #countdown .contador-card:last-child {
+        transform: none;
+        padding-right: 0;
+    }
+
+    #countdown .contador-card:last-child span,
+    #countdown .contador-card:last-child small {
+        position: relative;
+        z-index: 3;
+    }
+
+    #countdown .contador-card:not(:last-child)::after {
+        height: 65%;
+        top: 17.5%;
+    }
+
+    #countdown .countdown-message {
+        max-width: 65%;
+        margin-top: 38px;
+        font-size: .98rem;
+    }
+}
+
+

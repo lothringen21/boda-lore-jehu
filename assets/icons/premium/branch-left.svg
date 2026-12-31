@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<svg
+xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 180 220"
+fill="none">
+
+<g
+stroke="#8EA8C8"
+stroke-width="2"
+stroke-linecap="round"
+stroke-linejoin="round">
+
+<!-- Rama -->
+
+<path
+d="M90 205
+C82 170 78 145 75 118
+C72 95 60 72 45 48
+C35 32 28 18 25 8"/>
+
+<!-- Hojas -->
+
+<path
+d="M63 150
+C48 143 42 130 43 118
+C55 122 63 132 63 150"/>
+
+<path
+d="M87 118
+C103 110 111 97 110 84
+C98 89 89 100 87 118"/>
+
+<path
+d="M58 84
+C45 79 38 68 38 57
+C50 60 57 70 58 84"/>
+
+<path
+d="M78 55
+C93 48 100 38 100 25
+C88 30 80 40 78 55"/>
+
+</g>
+
+</svg>

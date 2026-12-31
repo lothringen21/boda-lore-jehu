@@ -1,0 +1,260 @@
+
+/*=========================
+MODAL
+=========================*/
+
+.rsvp-modal{
+
+    position:fixed;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(10,18,30,.55);
+    backdrop-filter:blur(10px);
+    opacity:0;
+    visibility:hidden;
+    transition:.30s;
+    z-index:9999;
+
+}
+
+.rsvp-modal.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/*=========================
+VENTANA
+=========================*/
+
+.rsvp-box{
+    width:min(90%,380px);
+    background:#fff;
+    border-radius:28px;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.16);
+    box-sizing:border-box;
+}
+
+.rsvp-icon{
+    font-size:44px;
+    margin-bottom:16px;
+}
+
+.rsvp-box h3{
+    font-family:"Cormorant Infant",serif;
+    color:#184A9C;
+    font-size:2rem;
+    margin-bottom:10px;
+}
+
+.rsvp-box p{
+    color:#6b7280;
+    margin-bottom:24px;
+}
+
+/*=========================
+INPUTS
+=========================*/
+
+#resultadoRSVP input{
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    padding:14px;
+    margin:20px 0;
+    border:1px solid #ddd;
+    border-radius:14px;
+    background:#fff;
+    font-family:inherit;
+    font-size:16px;
+    color:#333;
+    outline:none;
+    transition:border-color .3s, box-shadow .3s;
+}
+
+#resultadoRSVP input:focus{
+    border-color:#2857a4;
+    box-shadow:0 0 0 3px rgba(40,87,164,.12);
+}
+
+#apellidoInput{
+    width:100%;
+    padding:14px;
+    border:1px solid #D8DFEA;
+    border-radius:14px;
+    font-size:15px;
+    margin-bottom:18px;
+    box-sizing:border-box;
+}
+
+/*=========================
+RESULTADO
+=========================*/
+
+.resultado-rsvp{
+    margin-top:22px;
+    display:none;
+    animation:fade .35s;
+}
+
+.resultado-rsvp.show{
+    display:block;
+}
+
+.resultado-card{
+    background:#F8FAFD;
+    border:1px solid #E4EAF5;
+    border-radius:18px;
+    padding:18px;
+}
+
+.resultado-card h4{
+    margin:0 0 10px;
+    color:#184A9C;
+    font-family:"Cormorant Infant",serif;
+    font-size:1.8rem;
+}
+
+.resultado-card p{
+    margin:8px 0;
+}
+
+/* PASES */
+
+.pases{
+    font-size:2.5rem;
+    color:#184A9C;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+/*=========================================
+MESA ASIGNADA
+=========================================*/
+
+.rsvp-mesa {
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.1rem;
+    color: #184A9C;
+    font-weight: 700;
+    margin-top: 18px;
+    margin-bottom: 18px;
+    text-align: center;
+    line-height: 1.7;
+}
+
+.rsvp-mesa span {
+    display: block;
+    font-size: 1.6rem;
+    color: #184A9C;
+    font-weight: 700;
+}
+
+/*=========================================
+MENSAJE PARA TOMAR CAPTURA
+=========================================*/
+
+.rsvp-captura {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.75rem;
+    color: #6B7280;
+    line-height: 1.6;
+    text-align: center;
+    margin: 8px auto 20px;
+    max-width: 300px;
+}
+
+/*=========================
+BOTÓN CERRAR
+=========================*/
+
+.rsvp-close{
+    margin-top:12px;
+    background:none;
+    border:none;
+    color:#7b8794;
+    cursor:pointer;
+}
+
+/*=========================
+SELECTOR DE ASISTENTES
+=========================*/
+
+.selector-asistentes{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+    margin:24px 0;
+}
+
+.selector-btn{
+    width:46px;
+    height:46px;
+    border:none;
+    border-radius:50%;
+    background:#184A9C;
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.selector-btn:hover{
+    transform:scale(1.08);
+}
+
+.selector-numero{
+    width:65px;
+    text-align:center;
+    font-size:2rem;
+    font-weight:700;
+    color:#184A9C;
+    font-family:"Cormorant Infant",serif;
+}
+
+/*=========================
+ANIMACIÓN
+=========================*/
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(12px);
+    }
+
+    to{
+        opacity:1;
+        transform:none;
+    }
+}
+
+/*=========================
+MÓVILES
+=========================*/
+
+@media(max-width:380px){
+
+    .rsvp-box{
+        padding:22px;
+    }
+
+    .rsvp-mesa{
+        font-size:1rem;
+    }
+
+    .rsvp-captura{
+        font-size:.78rem;
+    }
+}
+
+/* FORZAR COLOR AZUL EN MESA ASIGNADA */
+
+.rsvp-mesa,
+.rsvp-mesa strong,
+.rsvp-mesa span {
+    color: #184A9C !important;
+}
